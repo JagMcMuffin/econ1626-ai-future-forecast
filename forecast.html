@@ -455,5 +455,126 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <p style="margin-top:48px;font-size:13px;color:rgba(244,240,232,0.5);font-family:'JetBrains Mono',monospace">Alexander Rutkowski · ECON1626 · RMIT · Semester 1 2026 · Built with HTML, CSS, Chart.js &amp; AI-assisted research</p>
   </div>
 </footer>
+<script>
+// ---- Scroll reveal ----
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ---- Scenario presets ----
+const presets={
+  baseline:{adopt:45,access:50,skill:1},
+  upside:{adopt:78,access:85,skill:2},
+  downside:{adopt:55,access:22,skill:0}
+};
+const skillLabels=['Low','Medium','High'];
+
+const els={
+  adopt:document.getElementById('s-adopt'),
+  access:document.getElementById('s-access'),
+  skill:document.getElementById('s-skill'),
+  vAdopt:document.getElementById('v-adopt'),
+  vAccess:document.getElementById('v-access'),
+  vSkill:document.getElementById('v-skill'),
+  oProd:document.getElementById('o-prod'),
+  oEmp:document.getElementById('o-emp'),
+  oConc:document.getElementById('o-conc'),
+  oSme:document.getElementById('o-sme'),
+  oProdBar:document.getElementById('o-prod-bar'),
+  oEmpBar:document.getElementById('o-emp-bar'),
+  oConcBar:document.getElementById('o-conc-bar'),
+  oSmeBar:document.getElementById('o-sme-bar')
+};
+
+// ---- The transparent heuristic model ----
+function computeModel(adopt,access,skill){
+  const a=adopt/100, acc=access/100, sk=skill/2;
+  // Productivity: scales with adoption, dampened by construction's slow diffusion (0.72 factor)
+  const prod = a*18*0.72 + sk*1.5;            // % gain by 2030
+  // Info-role employment: task compression (neg) offset by labour-shortage relief + reskilling
+  const emp = -(a*14) + (a*6) + sk*5;          // % change (compression vs relief vs reskill)
+  // Concentration: rises with adoption when SME access is low
+  const conc = a*12*(1-acc) + 1;               // pts added to top-10 share
+  // Small-firm index: access minus concentration pressure, 0-100
+  const sme = Math.max(2,Math.min(98, 50 + (acc-0.5)*80 - conc*2.2 + sk*6));
+  return {prod,emp,conc,sme};
+}
+
+function fmtPct(n){return (n>=0?'+':'−')+Math.abs(n).toFixed(1)+'%';}
+
+let chart;
+function buildChart(){
+  if(typeof Chart==='undefined'){
+    // CDN unavailable — degrade gracefully without breaking the page
+    const box=document.querySelector('.sim-chart-box');
+    if(box) box.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;color:rgba(244,240,232,0.4);font-family:JetBrains Mono,monospace;font-size:12px;text-align:center;padding:20px">Trajectory chart requires an internet connection<br>(Chart.js CDN)</div>';
+    return;
+  }
+  const ctx=document.getElementById('scenarioChart').getContext('2d');
+  chart=new Chart(ctx,{
+    type:'line',
+    data:{labels:['2026','2027','2028','2029','2030'],
+      datasets:[{label:'Productivity index',data:[100,102,105,108,112],
+        borderColor:'#ea580c',backgroundColor:'rgba(234,88,12,0.12)',borderWidth:2.5,fill:true,tension:0.35,pointRadius:3,pointBackgroundColor:'#f2b705'},
+      {label:'Small-firm competitiveness',data:[100,99,98,97,96],
+        borderColor:'#3b6ea5',backgroundColor:'rgba(59,110,165,0.08)',borderWidth:2.5,fill:true,tension:0.35,pointRadius:3,pointBackgroundColor:'#3b6ea5',borderDash:[5,4]}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:'rgba(244,240,232,0.8)',font:{family:'JetBrains Mono',size:10},boxWidth:12,padding:14}}},
+      scales:{
+        x:{grid:{color:'rgba(244,240,232,0.08)'},ticks:{color:'rgba(244,240,232,0.55)',font:{family:'JetBrains Mono',size:10}}},
+        y:{grid:{color:'rgba(244,240,232,0.08)'},ticks:{color:'rgba(244,240,232,0.55)',font:{family:'JetBrains Mono',size:10}},title:{display:true,text:'Index (2026 = 100)',color:'rgba(244,240,232,0.5)',font:{size:10}}}
+      }}
+  });
+}
+
+function update(){
+  const adopt=+els.adopt.value, access=+els.access.value, skill=+els.skill.value;
+  els.vAdopt.textContent=adopt+'%';
+  els.vAccess.textContent=access+'%';
+  els.vSkill.textContent=skillLabels[skill];
+  const m=computeModel(adopt,access,skill);
+  els.oProd.textContent=fmtPct(m.prod);
+  els.oEmp.textContent=fmtPct(m.emp);
+  els.oConc.textContent='+'+m.conc.toFixed(1)+'pts';
+  els.oSme.textContent=m.sme>62?'Strengthening':m.sme>42?'Neutral':m.sme>25?'Weakening':'At risk';
+  els.oProdBar.style.width=Math.min(100,m.prod*5)+'%';
+  els.oEmpBar.style.width=Math.min(100,Math.abs(m.emp)*6)+'%';
+  els.oEmpBar.style.background=m.emp<0?'#a8324a':'#3f7a4f';
+  els.oConcBar.style.width=Math.min(100,m.conc*7)+'%';
+  els.oSmeBar.style.width=m.sme+'%';
+  els.oSmeBar.style.background=m.sme>50?'#3f7a4f':'#a8324a';
+  els.oSme.style.color=m.sme>50?'#3f7a4f':'#f2b705';
+  // chart trajectory
+  if(chart){
+    const a=adopt/100, base=100;
+    const prodPath=[100], smePath=[100];
+    for(let y=1;y<=4;y++){
+      const frac=y/4;
+      prodPath.push(+(base+m.prod*frac).toFixed(1));
+      smePath.push(+(100+(m.sme-50)*0.6*frac).toFixed(1));
+    }
+    chart.data.datasets[0].data=prodPath;
+    chart.data.datasets[1].data=smePath;
+    chart.update('none');
+  }
+}
+
+['adopt','access','skill'].forEach(k=>els[k].addEventListener('input',()=>{
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  update();
+}));
+
+document.querySelectorAll('.stab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const p=presets[tab.dataset.s];
+    els.adopt.value=p.adopt;els.access.value=p.access;els.skill.value=p.skill;
+    update();
+  });
+});
+
+buildChart();
+update();
+</script>
 </body>
 </html>

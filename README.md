@@ -2,8 +2,7 @@
 
 **The Office Above the Site** — an interactive, evidence-based forecast of how AI will reshape the Australian construction economy between 2027 and 2030.
 
-🔗 **Live site:** `https://YOUR-USERNAME.github.io/econ1626-ai-future-forecast/forecast.html`
-*(update this link once GitHub Pages is enabled — see below)*
+🔗 **Live site:** `https://jagmcmuffin.github.io/econ1626-ai-future-forecast/forecast.html`
 
 ## The thesis
 

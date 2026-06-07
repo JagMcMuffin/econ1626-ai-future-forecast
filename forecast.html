@@ -352,5 +352,108 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 </section>
 
 <div class="divider"></div>
+<!-- POLICY -->
+<section id="policy">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num-tag">04 — THE POLICY PLAYBOOK</span>
+      <h2>What moves the trajectory from moat to equaliser</h2>
+      <p>The downside isn't fate — it's the default. Three policy levers, in the simulator above, decide which future Australian construction gets. Each carries a real trade-off.</p>
+    </div>
+
+    <div class="policy-list">
+      <div class="pol reveal">
+        <div class="pol-when">2026–27</div>
+        <div class="pol-body">
+          <h3>1 · Open data &amp; interoperability standards</h3>
+          <p class="body">Mandate open BIM/IFC data standards on publicly funded projects so AI tools aren't locked to one vendor's proprietary format. This directly counters data lock-in — the main mechanism that would let large builders build an unbreachable moat.</p>
+          <div class="pol-meta">
+            <span><b>Who:</b> Infrastructure Australia + state procurement</span>
+            <span class="trade"><b>Trade-off:</b> compliance cost for firms; risk of standards freezing before the tech settles.</span>
+          </div>
+        </div>
+      </div>
+      <div class="pol reveal">
+        <div class="pol-when">2027–28</div>
+        <div class="pol-body">
+          <h3>2 · SME AI-tooling vouchers</h3>
+          <p class="body">A targeted voucher (modelled on existing small-business digital grants) letting firms under ~20 staff adopt AI estimating and scheduling tools. This is the single most powerful lever on the "SME access" slider — it pushes the sector toward the equaliser outcome.</p>
+          <div class="pol-meta">
+            <span><b>Who:</b> DEWR + Treasury, delivered via industry bodies</span>
+            <span class="trade"><b>Trade-off:</b> deadweight cost (some firms would adopt anyway); risk of subsidising tools that don't stick.</span>
+          </div>
+        </div>
+      </div>
+      <div class="pol reveal">
+        <div class="pol-when">2027–30</div>
+        <div class="pol-body">
+          <h3>3 · Reskilling into AI-supervision roles</h3>
+          <p class="body">Fund micro-credentials that move estimators, administrators and PMs into roles that <em>supervise</em> AI output rather than compete with it — quality control, exception handling, client judgment. This protects the wage channel and turns task compression into a ladder rather than a cliff.</p>
+          <div class="pol-meta">
+            <span><b>Who:</b> JSA + TAFE + industry RTOs</span>
+            <span class="trade"><b>Trade-off:</b> uncertain returns; training lead-time may lag the speed of task change.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <h4>The unintended consequence to watch</h4>
+      <p>Subsidising AI adoption to relieve labour shortages could, if adoption outpaces reskilling, briefly <em>displace</em> the very information workers it was meant to protect — before new supervision roles mature. Sequencing matters: vouchers and reskilling must move together, not adoption first. This is the kind of structural break the model in §05 cannot fully price.</p>
+    </div>
+
+    <div class="measure">
+      <h3 style="font-size:24px;margin:48px 0 16px">KPIs to track</h3>
+      <p class="body">A forecast is only useful if you can check it. The signals that would tell us which scenario is unfolding: (i) the spread in quoting turnaround time between large and small firms; (ii) AI tool adoption rates among firms under 20 staff; (iii) top-10 builder market share; (iv) the wage premium for AI-complementary construction roles; and (v) infrastructure pipeline delivery against budget and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- METHODS -->
+<section id="methods">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num-tag">05 — METHODS, DATA &amp; UNCERTAINTY</span>
+      <h2>Showing the work — and its limits</h2>
+      <p>A forecast that hides its assumptions is just an opinion in a nice font. Here is how this one was built, what it rests on, and where it could be wrong.</p>
+    </div>
+
+    <div class="measure">
+      <h3 style="font-size:24px;margin:32px 0 16px">The model</h3>
+      <p class="body">The interactive simulator is a <strong>transparent heuristic, not an econometric forecast</strong>. It maps three input levers (adoption, SME access, reskilling) to four outputs through simple, documented relationships calibrated to the cited evidence. Productivity gain scales with adoption, dampened by construction's historically slow diffusion. Employment effect combines task-compression (negative for routine info-roles) against labour-shortage relief (positive). Concentration rises when adoption is high but SME access is low. The small-firm index is the balance of access against concentration. The aim is to make the <em>mechanism legible and falsifiable</em> — to let a reader see why the scenarios diverge — not to claim point-estimate precision the underlying data can't support.</p>
+
+      <h3 style="font-size:24px;margin:40px 0 16px">AI-tooling disclosure</h3>
+      <p class="body">In the spirit of the brief: this essay was researched and drafted with AI assistance. Claude (Anthropic) was used to structure the argument, conduct and synthesise web research into current Australian sources, draft and refine prose, and write the HTML/CSS/JavaScript for the interactive elements. All sources were retrieved from live 2025–26 web search; the thesis, framing, scenario logic and the family-business vantage point are the author's own. Every statistic links to its primary source in the references.</p>
+
+      <h3 style="font-size:24px;margin:40px 0 16px">What could break this forecast</h3>
+      <ul class="unc-list">
+        <li><b>Data gaps.</b> Australia lacks granular, construction-specific AI adoption data. Most exposure figures are economy-wide (RBA, JSA) and applied to construction by inference. The sector's true adoption curve is genuinely unknown.</li>
+        <li><b>Model limits.</b> The simulator's relationships are illustrative, calibrated to a handful of point estimates. It cannot capture feedback loops, regional variation, or the interaction between trades.</li>
+        <li><b>Structural breaks.</b> A capability jump (reliable site robotics, true agentic project management) or a shock (recession, migration policy shift changing the labour-shortage picture) could invalidate the 2027–30 frame entirely. The horizon was chosen precisely because it is near enough to extrapolate yet far enough to matter — but extrapolation is fragile.</li>
+        <li><b>Adoption is the master uncertainty.</b> Every channel runs through adoption, and construction has defied technology-adoption predictions for decades. If the productivity overhang persists despite capable tools, much of this forecast's force dissolves.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / REFERENCES -->
+<footer id="references">
+  <div class="wrap">
+    <h3>References &amp; attributions</h3>
+    <ul class="ref-list">
+      <li id="ref-rba"><span class="n">1</span>Reserve Bank of Australia (2025). <em>Bulletin</em>, November — workforce AI automation exposure (~4% high, ~21% medium-to-high).</li>
+      <li id="ref-mck"><span class="n">2</span>McKinsey &amp; Co. (2025). "Why construction productivity growth is lagging." <em>Construction Dive</em>, Jan 2 — 10% productivity growth 2000–2022.</li>
+      <li id="ref-mck2"><span class="n">3</span>McKinsey &amp; Co. (2025). Construction IT investment under one-third of automotive/aerospace.</li>
+      <li id="ref-alice"><span class="n">4</span>McKinsey &amp; ALICE Technologies (2026). Generative AI scheduling — 28-day and 40% schedule reductions. <em>Construction Dive</em>, Apr.</li>
+      <li id="ref-jsa"><span class="n">5</span>Jobs and Skills Australia (2025). <em>Our Gen AI Transition</em> — 4% high automation exposure; 79% low-automation/high-augmentation.</li>
+      <li id="ref-pwc"><span class="n">6</span>PwC (2025). <em>Global AI Jobs Barometer</em> — revenue-per-employee and wage growth in AI-exposed industries.</li>
+      <li id="ref-constructive"><span class="n">7</span>Constructive / Infrastructure Australia (2025). $213B public infrastructure pipeline; 197,000-worker shortfall.</li>
+      <li><span class="n">+</span>Supporting: AHRI Australian Work Outlook (Dec 2025 quarter); Deloitte Access Economics (~32% of jobs automatable/enhanceable); SBS News (Jan 2026); ABS R&amp;D expenditure data.</li>
+    </ul>
+    <p style="margin-top:48px;font-size:13px;color:rgba(244,240,232,0.5);font-family:'JetBrains Mono',monospace">Alexander Rutkowski · ECON1626 · RMIT · Semester 1 2026 · Built with HTML, CSS, Chart.js &amp; AI-assisted research</p>
+  </div>
+</footer>
 </body>
 </html>

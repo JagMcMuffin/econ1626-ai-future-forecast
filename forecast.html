@@ -281,5 +281,76 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 </section>
 
 <div class="divider"></div>
+<!-- SCENARIOS -->
+<section id="scenarios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num-tag">03 — THREE FUTURES</span>
+      <h2>Baseline, upside, downside</h2>
+      <p>Same starting point, three trajectories. The fork is not how powerful AI gets — it is how fast construction <em>adopts</em> it and how policy shapes who benefits. Drag the controls to see the mechanism move.</p>
+    </div>
+
+    <div class="sim reveal">
+      <div class="sim-controls">
+        <div class="sim-scenario-tabs">
+          <button class="stab active" data-s="baseline">Baseline</button>
+          <button class="stab" data-s="upside">Upside</button>
+          <button class="stab" data-s="downside">Downside</button>
+        </div>
+        <div class="sim-slider-group">
+          <label>AI adoption by 2030 <span class="val" id="v-adopt">45%</span></label>
+          <input type="range" id="s-adopt" min="10" max="90" value="45">
+          <p class="sim-hint">Share of construction firms with AI embedded in core workflows.</p>
+        </div>
+        <div class="sim-slider-group">
+          <label>SME access to AI tools <span class="val" id="v-access">50%</span></label>
+          <input type="range" id="s-access" min="10" max="95" value="50">
+          <p class="sim-hint">How evenly small firms can reach the same tools as large builders. Policy moves this lever.</p>
+        </div>
+        <div class="sim-slider-group">
+          <label>Reskilling investment <span class="val" id="v-skill">Medium</span></label>
+          <input type="range" id="s-skill" min="0" max="2" value="1" step="1">
+          <p class="sim-hint">Public + private spend on moving workers into AI-supervision roles.</p>
+        </div>
+      </div>
+
+      <div class="sim-output">
+        <div class="sim-readouts">
+          <div class="ro"><div class="ro-lbl">Sector productivity gain by 2030</div><div class="ro-val" id="o-prod">+8.5%</div><div class="ro-bar"><span id="o-prod-bar" style="width:42%"></span></div></div>
+          <div class="ro"><div class="ro-lbl">Net info-role employment change</div><div class="ro-val" id="o-emp">−3%</div><div class="ro-bar"><span id="o-emp-bar" style="width:30%"></span></div></div>
+          <div class="ro"><div class="ro-lbl">Market concentration (top-10 share)</div><div class="ro-val" id="o-conc">+5pts</div><div class="ro-bar"><span id="o-conc-bar" style="width:40%"></span></div></div>
+          <div class="ro"><div class="ro-lbl">Small-firm competitiveness index</div><div class="ro-val" id="o-sme">Neutral</div><div class="ro-bar"><span id="o-sme-bar" style="width:50%"></span></div></div>
+        </div>
+        <div class="sim-chart-box">
+          <canvas id="scenarioChart"></canvas>
+        </div>
+      </div>
+      <p class="sim-disclaimer mono">Illustrative model — a transparent heuristic built from the cited elasticities, not an econometric prediction. Assumptions are documented in §05. The point is to make the mechanism legible, not to claim false precision.</p>
+    </div>
+
+    <div class="scenario-cards">
+      <div class="scard reveal" data-tone="base">
+        <div class="scard-tag">Baseline · most likely</div>
+        <h3>The slow diffusion</h3>
+        <p>AI adoption follows construction's historic pattern — real but uneven. Large builders embed AI estimating and scheduling by 2028; the long tail of subbies lags. Productivity rises modestly (single digits), labour shortages ease at the margin, and market share drifts gradually toward AI-capable firms. No crisis, no revolution — a quiet widening of the gap.</p>
+        <div class="scard-drivers"><b>Key drivers:</b> moderate adoption, fragmented data, status-quo policy.</div>
+      </div>
+      <div class="scard reveal" data-tone="up">
+        <div class="scard-tag">Upside · achievable</div>
+        <h3>The great equaliser</h3>
+        <p>Cheap, standardised AI tools plus active policy (shared data standards, SME tool subsidies, reskilling) democratise capability. Small firms quote as fast as big ones. The productivity dividend is broadly shared, the infrastructure pipeline gets delivered closer to budget, and the human premium shifts upward as workers move into supervision and client-facing roles.</p>
+        <div class="scard-drivers"><b>Key drivers:</b> high + even adoption, open data standards, strong reskilling.</div>
+      </div>
+      <div class="scard reveal" data-tone="down">
+        <div class="scard-tag">Downside · guard against</div>
+        <h3>The margin moat</h3>
+        <p>AI capability concentrates among a handful of major builders who use faster, cheaper quoting to win tenders and squeeze subcontractor margins. Data and tooling advantages compound. Small operators — the backbone of Australian renovation and trades — are slowly competed out or pushed into dependence. Aggregate productivity rises, but the gains and the market consolidate.</p>
+        <div class="scard-drivers"><b>Key drivers:</b> uneven adoption, proprietary data lock-in, passive policy.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
 </body>
 </html>
